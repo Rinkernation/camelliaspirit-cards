@@ -58,7 +58,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <body>
 <div class="wrap">
 <div class="top">
-  <div><h1>椿の精 カード帳</h1><p class="lead">Slay the Spire 2 MOD v0.9.1・全98枚・2026-12-04 更新</p></div>
+  <div><h1>椿の精 カード帳</h1><p class="lead">Slay the Spire 2 MOD v0.9.1・全100枚・2026-12-04 更新</p></div>
   <nav class="pages" aria-label="ページ"><a href="./">並べて見る</a><a href="list.html" aria-current="page">詳細</a></nav>
 </div>
 <nav class="bar" aria-label="絞り込み">
@@ -547,7 +547,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="meta"><span class="tag t-power">パワー</span><span class="tag">コスト 1</span></p>
     <p class="fx">開花中、アタックのカードを使うたびに2<span class="up">（強化 3）</span>ブロックを得る。</p>
   </div>
-</article></div></section><section class="sec" data-sec="rare"><h2>レア（17枚）</h2><div class="list">
+</article></div></section><section class="sec" data-sec="rare"><h2>レア（19枚）</h2><div class="list">
 <article class="card" data-rarity="rare" data-type="attack" data-name="根こそぎねこそぎ" data-text="12（強化 16）ダメージを与える。 宿木20（強化 28）を植える。 宿木が植わっていれば、その場で咲かせる。 これで敵を倒したら、花びら+3。">
   <img src="img/kubi_otoshi.png" alt="" loading="lazy" width="250" height="190">
   <div class="info">
@@ -644,12 +644,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="fx">宿木が植わった敵すべての宿木を2倍にする。<br>廃棄。（強化で保留）</p>
   </div>
 </article>
-<article class="card" data-rarity="rare" data-type="power" data-name="花盛りはなざかり" data-text="苗床の花のカードを使うたび、1エナジーを得る。 エセリアル（強化でなくなる）。">
+<article class="card" data-rarity="rare" data-type="power" data-name="花盛りはなざかり" data-text="苗床の花のカードを使うたび、1エナジーを得る（二度咲きで2回発動したら2回）。 エセリアル（強化でなくなる）。">
   <img src="img/hanazakari.png" alt="" loading="lazy" width="250" height="190">
   <div class="info">
     <h3>花盛り<span class="yomi">はなざかり</span></h3>
     <p class="meta"><span class="tag t-power">パワー</span><span class="tag">コスト 3</span></p>
-    <p class="fx">苗床の花のカードを使うたび、1エナジーを得る。<br>エセリアル（強化でなくなる）。</p>
+    <p class="fx">苗床の花のカードを使うたび、1エナジーを得る（二度咲きで2回発動したら2回）。<br>エセリアル（強化でなくなる）。</p>
   </div>
 </article>
 <article class="card" data-rarity="rare" data-type="power" data-name="年輪ねんりん" data-text="落椿のたび、筋力+1（強化 +2）。">
@@ -674,6 +674,22 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <h3>陽だまり<span class="yomi">ひだまり</span></h3>
     <p class="meta"><span class="tag t-power">パワー</span><span class="tag">コスト 2</span></p>
     <p class="fx">自分のターン開始時、花びらが3<span class="up">（強化 2）</span>枚以上あれば、1エナジーを得る。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="初花はつはな" data-text="蕾中のみ使える。 18（強化 22）ダメージを与え、6（強化 8）ブロックを得たあと、すぐに開花する。">
+  <div class="noart">絵なし</div>
+  <div class="info">
+    <h3>初花<span class="yomi">はつはな</span></h3>
+    <p class="meta"><span class="tag t-attack">アタック</span><span class="tag">コスト 2</span></p>
+    <p class="fx">蕾中のみ使える。<br>18<span class="up">（強化 22）</span>ダメージを与え、6<span class="up">（強化 8）</span>ブロックを得たあと、すぐに開花する。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="二度咲きにどざき" data-text="このターン、苗床のカードは2回発動する。">
+  <div class="noart">絵なし</div>
+  <div class="info">
+    <h3>二度咲き<span class="yomi">にどざき</span></h3>
+    <p class="meta"><span class="tag t-skill">スキル</span><span class="tag">コスト 1<span class="up">（強化 0）</span></span></p>
+    <p class="fx">このターン、苗床のカードは2回発動する。</p>
   </div>
 </article>
 <article class="card" data-rarity="rare" data-type="power" data-name="満開まんかい" data-text="開花している間、筋力3を得る（落椿で失う）。 （強化で天賦）">
@@ -852,7 +868,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="fx">使えない。</p>
   </div>
 </article></div></section>
-<p class="foot"></p>
+<p class="foot">絵が見つからないカード：初花、二度咲き</p>
 </div>
 <script>
 (function(){
