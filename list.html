@@ -58,7 +58,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <body>
 <div class="wrap">
 <div class="top">
-  <div><h1>椿の精 カード帳</h1><p class="lead">Slay the Spire 2 MOD v0.9.2・全102枚・2026-12-06 更新</p></div>
+  <div><h1>椿の精 カード帳</h1><p class="lead">Slay the Spire 2 MOD v0.9.2・全102枚・2026-12-07 更新</p></div>
   <nav class="pages" aria-label="ページ"><a href="./">並べて見る</a><a href="list.html" aria-current="page">詳細</a></nav>
 </div>
 <nav class="bar" aria-label="絞り込み">
@@ -620,12 +620,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="fx">落椿のたび、次のターンに1エナジーを得て、カードを2<span class="up">（強化 3）</span>枚多く引く。</p>
   </div>
 </article>
-<article class="card" data-rarity="rare" data-type="power" data-name="蘖ひこばえ" data-text="宿木が咲いたあと、そのときの数字の1/3（強化 半分）が残る。">
+<article class="card" data-rarity="rare" data-type="power" data-name="蘖ひこばえ" data-text="宿木が咲いたあと、そのときの数字の1/3（強化 半分）が残る。 （重ねるほど多く残る：2で半分、3で3/5、4で2/3）">
   <img src="img/hikobae.png" alt="" loading="lazy" width="250" height="190">
   <div class="info">
     <h3>蘖<span class="yomi">ひこばえ</span></h3>
     <p class="meta"><span class="tag t-power">パワー</span><span class="tag">コスト 1</span></p>
-    <p class="fx">宿木が咲いたあと、そのときの数字の1/3<span class="up">（強化 半分）</span>が残る。</p>
+    <p class="fx">宿木が咲いたあと、そのときの数字の1/3<span class="up">（強化 半分）</span>が残る。<br>（重ねるほど多く残る：2で半分、3で3/5、4で2/3）</p>
   </div>
 </article>
 <article class="card" data-rarity="rare" data-type="power" data-name="椿垣つばきがき" data-text="ターン終了時、花びら1枚につき3（強化 4）ブロックを得る。">
@@ -668,12 +668,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="fx">開花中のみ使える。<br>9<span class="up">（強化 13）</span>ダメージを、残りの花びらの枚数回与える。</p>
   </div>
 </article>
-<article class="card" data-rarity="rare" data-type="power" data-name="陽だまりひだまり" data-text="自分のターン開始時、花びらが3（強化 2）枚以上あれば、1エナジーを得る。">
+<article class="card" data-rarity="rare" data-type="power" data-name="陽だまりひだまり" data-text="自分のターン開始時、花びらが3（強化 2）枚以上あれば、1エナジーを得る。 （重ねると、得るエナジーが1ずつ増える）">
   <img src="img/hidamari.png" alt="" loading="lazy" width="250" height="190">
   <div class="info">
     <h3>陽だまり<span class="yomi">ひだまり</span></h3>
     <p class="meta"><span class="tag t-power">パワー</span><span class="tag">コスト 2</span></p>
-    <p class="fx">自分のターン開始時、花びらが3<span class="up">（強化 2）</span>枚以上あれば、1エナジーを得る。</p>
+    <p class="fx">自分のターン開始時、花びらが3<span class="up">（強化 2）</span>枚以上あれば、1エナジーを得る。<br>（重ねると、得るエナジーが1ずつ増える）</p>
   </div>
 </article>
 <article class="card" data-rarity="rare" data-type="attack" data-name="花宴はなうたげ" data-text="苗床の花をすべて、コストを払わずに使う。 そのあと、3（強化 4）ダメージを1回与える。 この戦闘で廃棄された苗床のカード1枚につき、+1回。">
@@ -692,20 +692,20 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p class="fx">6<span class="up">（強化 8）</span>ブロックを得て、14<span class="up">（強化 16）</span>ダメージを与える。<br>蕾なら、すぐに開花する。</p>
   </div>
 </article>
-<article class="card" data-rarity="rare" data-type="skill" data-name="二度咲きにどざき" data-text="このターン、苗床のカードは2回発動する。">
+<article class="card" data-rarity="rare" data-type="skill" data-name="二度咲きにどざき" data-text="このターン、苗床のカードは2回発動する。 （重ねると、1回ずつ増える）">
   <img src="img/nidozaki.png" alt="" loading="lazy" width="250" height="190">
   <div class="info">
     <h3>二度咲き<span class="yomi">にどざき</span></h3>
     <p class="meta"><span class="tag t-skill">スキル</span><span class="tag">コスト 1<span class="up">（強化 0）</span></span></p>
-    <p class="fx">このターン、苗床のカードは2回発動する。</p>
+    <p class="fx">このターン、苗床のカードは2回発動する。<br>（重ねると、1回ずつ増える）</p>
   </div>
 </article>
-<article class="card" data-rarity="rare" data-type="skill" data-name="熟れ時うれどき" data-text="敵全体に宿木9（強化 12）を植える。 次の敵のターン、咲く宿木のダメージが2倍になる（数字の1.2倍 → 2.4倍）。">
+<article class="card" data-rarity="rare" data-type="skill" data-name="熟れ時うれどき" data-text="敵全体に宿木9（強化 12）を植える。 次の敵のターン、咲く宿木のダメージが2倍になる（数字の1.2倍 → 2.4倍）。 （重ねると、2枚で3倍、3枚で4倍）">
   <img src="img/uredoki.png" alt="" loading="lazy" width="250" height="190">
   <div class="info">
     <h3>熟れ時<span class="yomi">うれどき</span></h3>
     <p class="meta"><span class="tag t-skill">スキル</span><span class="tag">コスト 2</span></p>
-    <p class="fx">敵全体に宿木9<span class="up">（強化 12）</span>を植える。<br>次の敵のターン、咲く宿木のダメージが2倍になる（数字の1.2倍 → 2.4倍）。</p>
+    <p class="fx">敵全体に宿木9<span class="up">（強化 12）</span>を植える。<br>次の敵のターン、咲く宿木のダメージが2倍になる（数字の1.2倍 → 2.4倍）。<br>（重ねると、2枚で3倍、3枚で4倍）</p>
   </div>
 </article>
 <article class="card" data-rarity="rare" data-type="power" data-name="満開まんかい" data-text="開花している間、筋力3を得る（落椿で失う）。 （強化で天賦）">
