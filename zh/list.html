@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>山茶之精 卡牌图鉴（详细）</title>
+<meta name="description" content="Slay the Spire 2 模组「山茶之精」全部卡牌的插画与效果。">
+<link rel="alternate" hreflang="ja" href="../list.html">
+<link rel="alternate" hreflang="en" href="../en/list.html">
+<link rel="alternate" hreflang="zh-Hans" href="../zh/list.html">
+<style>
+/* 飾らないカード一覧。端末の標準フォント、黒地固定（白はユーザーが見づらいと判断）、絵と文字だけ */
+:root{
+  --bg:#161616; --text:#e6e6e6; --sub:#9a9a9a; --line:#2e2e2e; --chip:#232323; --up:#8cc49a; --attack:#d99289; --skill:#93afd4; --power:#b8a0d4;
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+html{font-size:125%}
+@media (max-width:480px){html{font-size:106.25%}}
+body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+html:lang(zh-Hans) body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+h1{margin:0;font-size:1.5rem}
+.lead{margin:4px 0 0;font-size:.85rem;color:var(--sub)}
+.navs{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pages{display:flex;gap:4px;font-size:.85rem}
+.pages a{color:var(--sub);text-decoration:none;padding:2px 10px;border:1px solid var(--line);border-radius:4px}
+.pages a[aria-current="page"]{color:var(--bg);background:var(--text);border-color:var(--text)}
+.langs{display:flex;gap:10px;font-size:.8rem}
+.langs a{color:var(--sub)}
+.langs a[aria-current="true"]{color:var(--text);text-decoration:none;font-weight:600}
+.up{color:var(--up)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin-top:16px;padding-block:10px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{font:inherit;font-size:.85rem;background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:2px 10px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+#q{font:inherit;font-size:.85rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:3px 8px;min-width:0;flex:1 1 160px;max-width:240px}
+.shown{font-size:.8rem;color:var(--sub);margin-left:auto}
+.sec{margin-top:28px}
+.sec h2{margin:0 0 4px;font-size:1.1rem}
+.noart{display:grid;place-items:center;background:var(--chip);color:var(--sub);font-size:.75rem;aspect-ratio:250/190}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tag{font-size:.8rem;font-weight:600;line-height:1.5;padding:0 8px;border-radius:4px;background:var(--chip);border:1px solid var(--line);color:var(--text)}
+.tag.t-attack{color:var(--attack);border-color:currentColor}.tag.t-skill{color:var(--skill);border-color:currentColor}.tag.t-power{color:var(--power);border-color:currentColor}
+.note{font-size:.78rem;color:var(--sub)}
+.foot{margin-top:40px;font-size:.75rem;color:var(--sub)}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+.card{display:grid;grid-template-columns:200px 1fr;gap:18px;padding-block:16px;border-bottom:1px solid var(--line)}
+.card img,.card .noart{width:200px;height:auto;aspect-ratio:250/190;object-fit:cover;object-position:50% 30%;border-radius:3px;display:block}
+.info{min-width:0}
+.card h3{margin:0;font-size:1rem}
+.yomi{margin-left:10px;font-size:.78rem;font-weight:400;color:var(--sub)}
+.card .meta{margin:4px 0 2px}
+.fx{margin:4px 0 0;font-size:.92rem}
+@media (max-width:480px){.card{grid-template-columns:110px 1fr;gap:12px}.card img,.card .noart{width:110px}.fx{font-size:.86rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div><h1>山茶之精 卡牌图鉴</h1><p class="lead">Slay the Spire 2 MOD v0.9.4・共104张・2026-12-10 更新・<span class="up">（绿色）</span>为升级后</p></div>
+  <div class="navs">
+  <nav class="langs" aria-label="语言"><a href="../list.html" hreflang="ja" lang="ja">日本語</a><a href="../en/list.html" hreflang="en" lang="en">English</a><a href="../zh/list.html" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">中文</a></nav>
+  <nav class="pages" aria-label="页面"><a href="./">图鉴</a><a href="list.html" aria-current="page">详细</a></nav>
+  </div>
+</div>
+<nav class="bar" aria-label="筛选">
+  <div class="tabs" id="fr"><button type="button" data-v="all" aria-pressed="true">全部</button><button type="button" data-v="basic" aria-pressed="false">基础</button><button type="button" data-v="common" aria-pressed="false">普通</button><button type="button" data-v="uncommon" aria-pressed="false">罕见</button><button type="button" data-v="rare" aria-pressed="false">稀有</button><button type="button" data-v="ancient" aria-pressed="false">先古</button><button type="button" data-v="nursery" aria-pressed="false">苗床</button><button type="button" data-v="status" aria-pressed="false">状态</button><button type="button" data-v="token" aria-pressed="false">测试用</button></div>
+  <div class="tabs" id="ft"><button type="button" data-v="all" aria-pressed="true">全部类型</button><button type="button" data-v="attack" aria-pressed="false">攻击</button><button type="button" data-v="skill" aria-pressed="false">技能</button><button type="button" data-v="power" aria-pressed="false">能力</button></div>
+  <input id="q" type="search" placeholder="搜索名称或效果（例：花瓣）" aria-label="搜索名称或效果">
+  <span class="shown" id="shown"></span>
+</nav>
+<section class="sec" data-sec="basic"><h2>基础（4张）</h2><div class="list">
+<article class="card" data-rarity="basic" data-type="attack" data-name="打击 ストライク" data-text="造成69点伤害。">
+  <img src="../img/strike_camellia_spirit.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>打击</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span><span class="note">初始牌组4张</span></p>
+    <p class="fx">造成6<span class="up">（9）</span>点伤害。</p>
+  </div>
+</article>
+<article class="card" data-rarity="basic" data-type="skill" data-name="防御 防御" data-text="获得58点格挡。">
+  <img src="../img/defend_camellia_spirit.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>防御</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span><span class="note">初始牌组4张</span></p>
+    <p class="fx">获得5<span class="up">（8）</span>点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="basic" data-type="skill" data-name="播种 種まき" data-text="获得24点格挡。 苗床：山茶">
+  <img src="../img/tanemaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>播种</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span><span class="note">初始牌组1张</span></p>
+    <p class="fx">获得2<span class="up">（4）</span>点格挡。<br>苗床：山茶</p>
+  </div>
+</article>
+<article class="card" data-rarity="basic" data-type="attack" data-name="枝击 枝叩き" data-text="只能在绽放时打出。 造成811点伤害。 花瓣+1。">
+  <img src="../img/edauchi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>枝击</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span><span class="note">初始牌组1张</span></p>
+    <p class="fx">只能在绽放时打出。<br>造成8<span class="up">（11）</span>点伤害。<br>花瓣+1。</p>
+  </div>
+</article></div></section><section class="sec" data-sec="common"><h2>普通（20张）</h2><div class="list">
+<article class="card" data-rarity="common" data-type="attack" data-name="花剪 花鋏" data-text="造成811点伤害。 绽放：散落1片花瓣，抽1张牌。">
+  <img src="../img/hanabasami.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>花剪</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成8<span class="up">（11）</span>点伤害。<br>绽放：散落1片花瓣，抽1张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="绽放打击 ブロッサムストライク" data-text="造成69点伤害。 绽放：每有1片花瓣，伤害+1。 （打击）">
+  <img src="../img/blossom_strike.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>绽放打击</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成6<span class="up">（9）</span>点伤害。<br>绽放：每有1片花瓣，伤害+1。<br>（打击）</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="藤鞭 蔓打ち" data-text="随机对敌人造成45点伤害3次。 每次命中种下3层槲寄生。">
+  <img src="../img/tsuru_uchi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>藤鞭</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">随机对敌人造成4<span class="up">（5）</span>点伤害3次。<br>每次命中种下3层槲寄生。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="花吹雪 花吹雪" data-text="对所有敌人造成68点伤害。 绽放：伤害翻倍，并散落1片花瓣。">
+  <img src="../img/hanafubuki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>花吹雪</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">对所有敌人造成6<span class="up">（8）</span>点伤害。<br>绽放：伤害翻倍，并散落1片花瓣。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="修枝 剪定" data-text="造成910点伤害。 给予12层虚弱。">
+  <img src="../img/sentei.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>修枝</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成9<span class="up">（10）</span>点伤害。<br>给予1<span class="up">（2）</span>层虚弱。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="叶隐 葉隠れ" data-text="获得69点格挡。 绽放：再获得3点格挡。 苗床：茶梅">
+  <img src="../img/hagakure.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>叶隐</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得6<span class="up">（9）</span>点格挡。<br>绽放：再获得3点格挡。<br>苗床：茶梅</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="浇水 水やり" data-text="绽放：花瓣+1。 升级后：花苞：花苞剩余回合减少1。 苗床：棣棠">
+  <img src="../img/mizuyari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>浇水</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">绽放：花瓣+1。<br><span class="up">（升级后：花苞：花苞剩余回合减少1。）</span><br>苗床：棣棠</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="扎根 根を張る" data-text="获得811点格挡。 选择苗床中的1株幼苗，使其成长2个阶段。">
+  <img src="../img/ne_wo_haru.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>扎根</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得8<span class="up">（11）</span>点格挡。<br>选择苗床中的1株幼苗，使其成长2个阶段。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="飞种 種飛ばし" data-text="造成24点伤害。 苗床：野蔷薇">
+  <img src="../img/tane_tobashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>飞种</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 0</span></p>
+    <p class="fx">造成2<span class="up">（4）</span>点伤害。<br>苗床：野蔷薇</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="种球根 球根植え" data-text="给予23层虚弱。 苗床：彼岸花">
+  <img src="../img/kyukon_ue.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>种球根</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予2<span class="up">（3）</span>层虚弱。<br>苗床：彼岸花</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="藤缠 蔦絡み" data-text="造成46点伤害。 种下56层槲寄生。">
+  <img src="../img/tsutagarami.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>藤缠</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成4<span class="up">（6）</span>点伤害。<br>种下5<span class="up">（6）</span>层槲寄生。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="弹花 花弾き" data-text="造成811点伤害。 绽放：散落1片花瓣，伤害+9。">
+  <img src="../img/hanahajiki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>弹花</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成8<span class="up">（11）</span>点伤害。<br>绽放：散落1片花瓣，伤害+9。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="摘花 花摘み" data-text="造成811点伤害。 若苗床中有花朵，抽1张牌。">
+  <img src="../img/hanatsumi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>摘花</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成8<span class="up">（11）</span>点伤害。<br>若苗床中有花朵，抽1张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="除草 草むしり" data-text="对所有敌人造成1317点伤害。 花苞：花苞剩余回合减少1。">
+  <img src="../img/kusamushiri.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>除草</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">对所有敌人造成13<span class="up">（17）</span>点伤害。<br>花苞：花苞剩余回合减少1。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="花灯 花明かり" data-text="造成56点伤害。 绽放：额外1次。">
+  <img src="../img/hanaakari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>花灯</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成5<span class="up">（6）</span>点伤害。<br>绽放：额外1次。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="施肥 肥やし" data-text="获得810点格挡。 所有带有槲寄生的敌人，槲寄生+34。">
+  <img src="../img/koyashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>施肥</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得8<span class="up">（10）</span>点格挡。<br>所有带有槲寄生的敌人，槲寄生+3<span class="up">（4）</span>。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="藤缚 蔓縛り" data-text="种下811层槲寄生。">
+  <img src="../img/tsurushibari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>藤缚</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">种下8<span class="up">（11）</span>层槲寄生。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="扫落叶 落ち葉掃き" data-text="获得79点格挡。 花苞：花苞剩余回合减少1。 消耗手牌中的12张状态牌。">
+  <img src="../img/ochibahaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>扫落叶</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得7<span class="up">（9）</span>点格挡。<br>花苞：花苞剩余回合减少1。<br>消耗手牌中的1<span class="up">（2）</span>张状态牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="朝露 朝露" data-text="获得35点格挡。 绽放：花瓣+1。">
+  <img src="../img/asatsuyu.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>朝露</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">获得3<span class="up">（5）</span>点格挡。<br>绽放：花瓣+1。</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="归于泥土 土に還す" data-text="获得710点格挡。 选择弃牌堆中至多2张状态牌，将其变化为枯花。">
+  <img src="../img/tsuchi_ni_kaesu.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>归于泥土</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得7<span class="up">（10）</span>点格挡。<br>选择弃牌堆中至多2张状态牌，将其变化为枯花。</p>
+  </div>
+</article></div></section><section class="sec" data-sec="uncommon"><h2>罕见（37张）</h2><div class="list">
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="怒放 咲き乱れ" data-text="只能在绽放时打出。 造成45点伤害3次。">
+  <img src="../img/sakimidare.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>怒放</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">只能在绽放时打出。<br>造成4<span class="up">（5）</span>点伤害3次。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="根刺 根突き" data-text="对所有敌人造成912点伤害。 对所有敌人种下57层槲寄生。">
+  <img src="../img/netsuki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>根刺</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">对所有敌人造成9<span class="up">（12）</span>点伤害。<br>对所有敌人种下5<span class="up">（7）</span>层槲寄生。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="绞藤 締め蔓" data-text="造成57点伤害。 本回合，该敌人失去34点力量。 苗床：野蔷薇">
+  <img src="../img/shime_tsuru.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>绞藤</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成5<span class="up">（7）</span>点伤害。<br>本回合，该敌人失去3<span class="up">（4）</span>点力量。<br>苗床：野蔷薇</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="萌芽 芽吹き" data-text="只能在花苞时打出。 花苞剩余回合减少1。 抽23张牌。 苗床：茶梅">
+  <img src="../img/mebuki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>萌芽</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">只能在花苞时打出。<br>花苞剩余回合减少1。<br>抽2<span class="up">（3）</span>张牌。<br>苗床：茶梅</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="狂开 狂い咲き" data-text="绽放：花瓣+23。 否则：立即以34片花瓣绽放。">
+  <img src="../img/kuruizaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>狂开</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">绽放：花瓣+2<span class="up">（3）</span>。<br>否则：立即以3<span class="up">（4）</span>片花瓣绽放。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="静待结果 実り待ち" data-text="抽12张牌。 若苗床中有花朵，获得1点能量。">
+  <img src="../img/minori_machi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>静待结果</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">抽1<span class="up">（2）</span>张牌。<br>若苗床中有花朵，获得1点能量。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="分株 株分け" data-text="升级后：抽1张牌。 丢弃1张牌。 苗床：棣棠">
+  <img src="../img/kabuwake.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>分株</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx"><span class="up">（升级后：抽1张牌。）</span><br>丢弃1张牌。<br>苗床：棣棠</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="间苗 間引き" data-text="选择苗床中的1株幼苗并将其消耗。 种子：获得2点格挡。 嫩芽：抽1张牌。 花朵：获得1点能量，抽1张牌。 升级后：保留">
+  <img src="../img/mabiki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>间苗</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">选择苗床中的1株幼苗并将其消耗。<br>种子：获得2点格挡。<br>嫩芽：抽1张牌。<br>花朵：获得1点能量，抽1张牌。<br><span class="up">（升级后：保留）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="嫁接 接ぎ木" data-text="绽放：花瓣+1。 升级后：花苞：花苞剩余回合减少1。 苗床：茶梅">
+  <img src="../img/tsugiki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>嫁接</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">绽放：花瓣+1。<br><span class="up">（升级后：花苞：花苞剩余回合减少1。）</span><br>苗床：茶梅</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="棘刺 棘" data-text="获得67点格挡。 直到你的下回合，对攻击你的敌人造成34点伤害。 苗床：野蔷薇">
+  <img src="../img/toge.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>棘刺</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得6<span class="up">（7）</span>点格挡。<br>直到你的下回合，对攻击你的敌人造成3<span class="up">（4）</span>点伤害。<br>苗床：野蔷薇</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="寒山茶 寒椿" data-text="处于花苞时，攻击伤害增加12。">
+  <img src="../img/kantsubaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>寒山茶</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">处于花苞时，攻击伤害增加1<span class="up">（2）</span>。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="暗中布局 根回し" data-text="每次落花时，下回合多抽12张牌。">
+  <img src="../img/nemawashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>暗中布局</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每次落花时，下回合多抽1<span class="up">（2）</span>张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="凋零准备 散り支度" data-text="每次落花时，对所有敌人造成912点伤害。">
+  <img src="../img/chiri_jitaku.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>凋零准备</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每次落花时，对所有敌人造成9<span class="up">（12）</span>点伤害。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="接穗 接ぎ穂" data-text="造成710点伤害。 种下4层槲寄生。 绽放：槲寄生+3。">
+  <img src="../img/tsugiho.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>接穗</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成7<span class="up">（10）</span>点伤害。<br>种下4层槲寄生。<br>绽放：槲寄生+3。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="汲取 吸い上げ" data-text="对有槲寄生的敌人造成等于其槲寄生层数+4的伤害。 槲寄生不会减少。 若造成了伤害，抽1张牌。">
+  <img src="../img/suiage.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>汲取</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 0</span></p>
+    <p class="fx">对有槲寄生的敌人造成等于其槲寄生层数<span class="up">（+4）</span>的伤害。<br>槲寄生不会减少。<br>若造成了伤害，抽1张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="花岚 花嵐" data-text="造成13点伤害。 本场战斗中每触发过1次落花，伤害+79。">
+  <img src="../img/hanaarashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>花岚</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">造成13点伤害。<br>本场战斗中每触发过1次落花，伤害+7<span class="up">（9）</span>。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="初绽 綻び" data-text="只能在花苞时打出。 造成1417点伤害。 花苞剩余回合减少1。">
+  <img src="../img/hokorobi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>初绽</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">只能在花苞时打出。<br>造成14<span class="up">（17）</span>点伤害。<br>花苞剩余回合减少1。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="翻土 鍬入れ" data-text="造成5点伤害。 苗床中每有1株幼苗，伤害+34。">
+  <img src="../img/kuwaire.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>翻土</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">造成5点伤害。<br>苗床中每有1株幼苗，伤害+3<span class="up">（4）</span>。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="掷果 実投げ" data-text="选择苗床中的1株幼苗并将其消耗，然后造成伤害。 种子1／嫩芽5／花朵9各+3">
+  <img src="../img/minage.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>掷果</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 0</span></p>
+    <p class="fx">选择苗床中的1株幼苗并将其消耗，然后造成伤害。<br>种子1／嫩芽5／花朵9<span class="up">（各+3）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="蔓延 蔓延り" data-text="每当槲寄生绽开时，对另一名随机敌人种下46层槲寄生。">
+  <img src="../img/habikori.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蔓延</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每当槲寄生绽开时，对另一名随机敌人种下4<span class="up">（6）</span>层槲寄生。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="寄根 宿り根" data-text="槲寄生每次成长的层数增加23。">
+  <img src="../img/kiseikon.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>寄根</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">槲寄生每次成长的层数增加2<span class="up">（3）</span>。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="花筏 花筏" data-text="每次落花时，下次绽放的花瓣+23。">
+  <img src="../img/hanaikada.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>花筏</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每次落花时，下次绽放的花瓣+2<span class="up">（3）</span>。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="腐叶土 腐葉土" data-text="枯花可以以0费打出。 打出时，选择苗床中的1株幼苗，使其成长1个阶段。 （叠加后成长的阶段增加）">
+  <img src="../img/fuyoudo.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>腐叶土</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1<span class="up">（0）</span></span></p>
+    <p class="fx">枯花可以以0费打出。<br>打出时，选择苗床中的1株幼苗，使其成长1个阶段。<br>（叠加后成长的阶段增加）</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="花信 花便り" data-text="每当苗床中的幼苗开花时，抽1张牌。">
+  <img src="../img/hanadayori.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>花信</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1<span class="up">（0）</span></span></p>
+    <p class="fx">每当苗床中的幼苗开花时，抽1张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="香囊 香り袋" data-text="每当你给予敌人虚弱或易伤时，获得4点格挡。 升级后：固有">
+  <img src="../img/nioibukuro.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>香囊</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每当你给予敌人虚弱或易伤时，获得4点格挡。<br><span class="up">（升级后：固有）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="实生 実生" data-text="在你的回合开始时，在苗床中随机种下1株幼苗（千年山茶的概率为5%）。 虚无升级后：不再虚无。">
+  <img src="../img/mishou.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>实生</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">在你的回合开始时，在苗床中随机种下1株幼苗（千年山茶的概率为5%）。<br>虚无<span class="up">（升级后：不再虚无）</span>。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="采摘 摘み取り" data-text="升级后：对所有敌人种下2层槲寄生。 若该敌人有槲寄生，立即使其绽开。 抽1张牌。">
+  <img src="../img/tsumitori.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>采摘</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx"><span class="up">（升级后：对所有敌人种下2层槲寄生。）</span><br>若该敌人有槲寄生，立即使其绽开。<br>抽1张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="慈雨 慈雨" data-text="本回合，苗床中的牌耗能变为0。 升级后：保留">
+  <img src="../img/jiu.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>慈雨</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">本回合，苗床中的牌耗能变为0。<br><span class="up">（升级后：保留）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="冬眠 冬籠り" data-text="只能在有敌人带有槲寄生时打出。 所有敌人的槲寄生+3+5。 下一个敌人回合，槲寄生不会绽开。">
+  <img src="../img/fuyugomori.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>冬眠</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">只能在有敌人带有槲寄生时打出。<br>所有敌人的槲寄生+3<span class="up">（+5）</span>。<br>下一个敌人回合，槲寄生不会绽开。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="扦插 挿し木" data-text="获得811点格挡。 选择苗床中的1株幼苗，再种下1株相同的幼苗（种子）。">
+  <img src="../img/sashiki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>扦插</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得8<span class="up">（11）</span>点格挡。<br>选择苗床中的1株幼苗，再种下1株相同的幼苗（种子）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="散华 散華" data-text="只能在绽放时打出。 触发落花，抽34张牌。">
+  <img src="../img/sange.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>散华</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">只能在绽放时打出。<br>触发落花，抽3<span class="up">（4）</span>张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="培土 土寄せ" data-text="获得69点格挡。 苗床中的所有幼苗成长1个阶段。">
+  <img src="../img/tsuchiyose.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>培土</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得6<span class="up">（9）</span>点格挡。<br>苗床中的所有幼苗成长1个阶段。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="早开 早咲き" data-text="花苞剩余回合减少1（不在花苞时，于下次变为花苞时生效）。 下次绽放时，花瓣固定为2片（不受其他效果增加）。 升级后：固有">
+  <img src="../img/hayazaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>早开</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">花苞剩余回合减少1（不在花苞时，于下次变为花苞时生效）。<br>下次绽放时，花瓣固定为2片（不受其他效果增加）。<br><span class="up">（升级后：固有）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="树荫 木陰" data-text="获得1113点格挡。 若有敌人带有槲寄生，耗能-1。">
+  <img src="../img/kokage.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>树荫</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 2</span></p>
+    <p class="fx">获得11<span class="up">（13）</span>点格挡。<br>若有敌人带有槲寄生，耗能-1。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="巡花 巡り花" data-text="造成46点伤害。 每次发生落花时，若此牌在弃牌堆中，则将其放回手牌。">
+  <img src="../img/megurika.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>巡花</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 0</span></p>
+    <p class="fx">造成4<span class="up">（6）</span>点伤害。<br>每次发生落花时，若此牌在弃牌堆中，则将其放回手牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="红山茶 紅椿" data-text="绽放时，每打出一张攻击牌，获得23点格挡。">
+  <img src="../img/benitsubaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>红山茶</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">绽放时，每打出一张攻击牌，获得2<span class="up">（3）</span>点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="山茶之香 椿の香" data-text="给予所有敌人23层虚弱。 绽放：再给予23层易伤。">
+  <img src="../img/tsubaki_no_ka.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>山茶之香</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予所有敌人2<span class="up">（3）</span>层虚弱。<br>绽放：再给予2<span class="up">（3）</span>层易伤。</p>
+  </div>
+</article></div></section><section class="sec" data-sec="rare"><h2>稀有（22张）</h2><div class="list">
+<article class="card" data-rarity="rare" data-type="attack" data-name="连根拔起 根こそぎ" data-text="造成1216点伤害。 种下2028层槲寄生。 若该敌人有槲寄生，立即使其绽开。 若以此击杀敌人，花瓣+3。">
+  <img src="../img/kubi_otoshi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>连根拔起</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">造成12<span class="up">（16）</span>点伤害。<br>种下20<span class="up">（28）</span>层槲寄生。<br>若该敌人有槲寄生，立即使其绽开。<br>若以此击杀敌人，花瓣+3。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="千藤 千本蔓" data-text="造成23点伤害（X×3）次。 每次命中，对该敌人种下2层槲寄生。">
+  <img src="../img/senbon_tsuru.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>千藤</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 X</span></p>
+    <p class="fx">造成2<span class="up">（3）</span>点伤害（X×3）次。<br>每次命中，对该敌人种下2层槲寄生。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="落花 落椿" data-text="只能在绽放时打出。 触发落花，对所有敌人造成911点伤害，次数等于剩余花瓣数（攻击在落花失去绽放与满开的力量之后进行，卡牌上的数字已扣除这部分）。">
+  <img src="../img/ochitsubaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>落花</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 1</span></p>
+    <p class="fx">只能在绽放时打出。<br>触发落花，对所有敌人造成9<span class="up">（11）</span>点伤害，次数等于剩余花瓣数（攻击在落花失去绽放与满开的力量之后进行，卡牌上的数字已扣除这部分）。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="散花 花散らし" data-text="只能在绽放时打出。 散落1片花瓣。 获得1点能量。抽12张牌。">
+  <img src="../img/hana_chirashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>散花</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">只能在绽放时打出。<br>散落1片花瓣。<br>获得1点能量。抽1<span class="up">（2）</span>张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="返花 返り咲き" data-text="下一次落花后，不变为花苞，而是立即以5片花瓣绽放。 消耗。">
+  <img src="../img/kaerizaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>返花</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1<span class="up">（0）</span></span></p>
+    <p class="fx">下一次落花后，不变为花苞，而是立即以5片花瓣绽放。<br>消耗。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="千年之种 千年の種" data-text="苗床：千年山茶 绽放：耗能-1。 消耗。 升级后：固有">
+  <img src="../img/sennen_no_tane.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>千年之种</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 3</span></p>
+    <p class="fx">苗床：千年山茶<br>绽放：耗能-1。<br>消耗。<br><span class="up">（升级后：固有）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="花冷 花冷え" data-text="只能在绽放时打出。 获得1418点格挡，并触发落花。">
+  <img src="../img/hanabie.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>花冷</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">只能在绽放时打出。<br>获得14<span class="up">（18）</span>点格挡，并触发落花。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="常开 常咲き" data-text="受到敌人攻击时，花瓣不再散落。 升级后：回合结束时花瓣也不再散落。">
+  <img src="../img/yaezaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>常开</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 3</span></p>
+    <p class="fx">受到敌人攻击时，花瓣不再散落。<br><span class="up">（升级后：回合结束时花瓣也不再散落。）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="凋零之际 散り際" data-text="每次落花时，下回合获得1点能量，并多抽23张牌。">
+  <img src="../img/chirigiwa.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>凋零之际</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每次落花时，下回合获得1点能量，并多抽2<span class="up">（3）</span>张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="蘖芽 蘖" data-text="槲寄生绽开后，保留当时层数的三分之一升级后：一半。 （叠加越多保留越多：2层为一半，3层为3/5，4层为2/3）">
+  <img src="../img/hikobae.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>蘖芽</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">槲寄生绽开后，保留当时层数的三分之一<span class="up">（升级后：一半）</span>。<br>（叠加越多保留越多：2层为一半，3层为3/5，4层为2/3）</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="山茶篱 椿垣" data-text="回合结束时，每有1片花瓣，获得34点格挡。">
+  <img src="../img/tsubakigaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>山茶篱</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 2</span></p>
+    <p class="fx">回合结束时，每有1片花瓣，获得3<span class="up">（4）</span>点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="繁茂 繁茂" data-text="所有带有槲寄生的敌人，槲寄生层数翻倍。 消耗。升级后：保留">
+  <img src="../img/hanmo.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>繁茂</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">所有带有槲寄生的敌人，槲寄生层数翻倍。<br>消耗。<span class="up">（升级后：保留）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="花盛 花盛り" data-text="每当你打出苗床中的花朵牌时，获得1点能量（二度开使其触发2次时获得2次）。 虚无升级后：不再虚无。">
+  <img src="../img/hanazakari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>花盛</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 3</span></p>
+    <p class="fx">每当你打出苗床中的花朵牌时，获得1点能量（二度开使其触发2次时获得2次）。<br>虚无<span class="up">（升级后：不再虚无）</span>。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="年轮 年輪" data-text="每次落花时，力量+12。">
+  <img src="../img/nenrin.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>年轮</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 1</span></p>
+    <p class="fx">每次落花时，力量+1<span class="up">（2）</span>。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="百花缭乱 百花繚乱" data-text="只能在绽放时打出。 造成913点伤害，次数等于剩余花瓣数。">
+  <img src="../img/hyakkaryouran.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>百花缭乱</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">只能在绽放时打出。<br>造成9<span class="up">（13）</span>点伤害，次数等于剩余花瓣数。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="向阳处 陽だまり" data-text="在你的回合开始时，若花瓣不少于32片，获得1点能量。 （叠加后获得的能量逐次+1）">
+  <img src="../img/hidamari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>向阳处</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 2</span></p>
+    <p class="fx">在你的回合开始时，若花瓣不少于3<span class="up">（2）</span>片，获得1点能量。<br>（叠加后获得的能量逐次+1）</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="花宴 花宴" data-text="免费打出苗床中所有的花朵。 然后造成34点伤害1次。 本场战斗中每有1张苗床牌被消耗，次数+1。">
+  <img src="../img/hanautage.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>花宴</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">免费打出苗床中所有的花朵。<br>然后造成3<span class="up">（4）</span>点伤害1次。<br>本场战斗中每有1张苗床牌被消耗，次数+1。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="初花 初花" data-text="获得68点格挡，造成1416点伤害。 若处于花苞，立即绽放。">
+  <img src="../img/hatsuhana.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>初花</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">获得6<span class="up">（8）</span>点格挡，造成14<span class="up">（16）</span>点伤害。<br>若处于花苞，立即绽放。</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="二度开 二度咲き" data-text="本回合，苗床中的牌会触发2次。 （叠加后次数逐次+1）">
+  <img src="../img/nidozaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>二度开</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1<span class="up">（0）</span></span></p>
+    <p class="fx">本回合，苗床中的牌会触发2次。<br>（叠加后次数逐次+1）</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="熟时 熟れ時" data-text="对所有敌人种下912层槲寄生。 下个敌人回合，绽开的槲寄生伤害翻倍（层数的1.2倍 → 2.4倍）。 （叠加：2张为3倍，3张为4倍）">
+  <img src="../img/uredoki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>熟时</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 2</span></p>
+    <p class="fx">对所有敌人种下9<span class="up">（12）</span>层槲寄生。<br>下个敌人回合，绽开的槲寄生伤害翻倍（层数的1.2倍 → 2.4倍）。<br>（叠加：2张为3倍，3张为4倍）</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="满开 満開" data-text="绽放期间，获得3点力量（落花时失去）。 升级后：固有">
+  <img src="../img/mankai.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>满开</h3>
+    <p class="meta"><span class="tag t-power">能力</span><span class="tag">耗能 2</span></p>
+    <p class="fx">绽放期间，获得3点力量（落花时失去）。<br><span class="up">（升级后：固有）</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="荆棘之园 茨の園" data-text="选择手牌中至多2张牌，将其变化为野蔷薇（花朵）。 升级后：保留">
+  <img src="../img/ibara_no_sono.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>荆棘之园</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">选择手牌中至多2张牌，将其变化为野蔷薇（花朵）。<br><span class="up">（升级后：保留）</span></p>
+  </div>
+</article></div></section><section class="sec" data-sec="ancient"><h2>先古（2张）</h2><div class="list">
+<article class="card" data-rarity="ancient" data-type="skill" data-name="丰收 豊作" data-text="获得58点格挡。 苗床：山茶、彼岸花 苗床中的所有幼苗成长2个阶段。 （播种经先古遗物变化而成的牌）">
+  <img src="../img/hosaku.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>丰收</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">获得5<span class="up">（8）</span>点格挡。<br>苗床：山茶、彼岸花<br>苗床中的所有幼苗成长2个阶段。<br>（播种经先古遗物变化而成的牌）</p>
+  </div>
+</article>
+<article class="card" data-rarity="ancient" data-type="skill" data-name="大槲寄生 大宿木" data-text="种下3138层槲寄生。 固有。保留。 （通过先古遗物获得的牌）">
+  <img src="../img/oo_yadorigi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>大槲寄生</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">种下31<span class="up">（38）</span>层槲寄生。<br>固有。保留。<br>（通过先古遗物获得的牌）</p>
+  </div>
+</article></div></section><section class="sec" data-sec="nursery"><h2>苗床牌（18张）</h2><div class="list">
+<article class="card" data-rarity="nursery" data-type="skill" data-name="山茶（种子） 椿（種）" data-text="无法打出。在你的回合开始时长成嫩芽。">
+  <img src="../img/tsubaki_nae_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>山茶（种子）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span></p>
+    <p class="fx">无法打出。在你的回合开始时长成嫩芽。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="山茶（嫩芽） 椿（芽）" data-text="获得2点格挡。">
+  <img src="../img/tsubaki_nae_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>山茶（嫩芽）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得2点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="山茶（花朵） 椿（花）" data-text="获得7点格挡。 绽放：花瓣+1。 花苞：花苞剩余回合减少1。">
+  <img src="../img/tsubaki_nae_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>山茶（花朵）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">获得7点格挡。<br>绽放：花瓣+1。<br>花苞：花苞剩余回合减少1。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="野蔷薇（种子） 野茨（種）" data-text="无法打出。在你的回合开始时长成嫩芽。">
+  <img src="../img/toge_nae_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>野蔷薇（种子）</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span></p>
+    <p class="fx">无法打出。在你的回合开始时长成嫩芽。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="野蔷薇（嫩芽） 野茨（芽）" data-text="造成1点伤害。">
+  <img src="../img/toge_nae_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>野蔷薇（嫩芽）</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 0</span></p>
+    <p class="fx">造成1点伤害。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="野蔷薇（花朵） 野茨（花）" data-text="造成2点伤害。 种下1层槲寄生。 绽放：槲寄生+2。">
+  <img src="../img/toge_nae_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>野蔷薇（花朵）</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 0</span></p>
+    <p class="fx">造成2点伤害。<br>种下1层槲寄生。<br>绽放：槲寄生+2。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="棣棠（种子） 山吹（種）" data-text="无法打出。在你的回合开始时长成嫩芽。">
+  <img src="../img/yamabuki_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>棣棠（种子）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span></p>
+    <p class="fx">无法打出。在你的回合开始时长成嫩芽。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="棣棠（嫩芽） 山吹（芽）" data-text="抽1张牌。">
+  <img src="../img/yamabuki_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>棣棠（嫩芽）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">抽1张牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="棣棠（花朵） 山吹（花）" data-text="抽2张牌。 绽放：再抽1张牌，然后丢弃1张手牌。">
+  <img src="../img/yamabuki_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>棣棠（花朵）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 0</span></p>
+    <p class="fx">抽2张牌。<br>绽放：再抽1张牌，然后丢弃1张手牌。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="千年山茶（种子） 千年椿（種）" data-text="无法打出。在你的回合开始时长成嫩芽。">
+  <img src="../img/sennen_tsubaki_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>千年山茶（种子）</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span></p>
+    <p class="fx">无法打出。在你的回合开始时长成嫩芽。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="千年山茶（嫩芽） 千年椿（芽）" data-text="造成6点伤害。 获得3点格挡。">
+  <img src="../img/sennen_tsubaki_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>千年山茶（嫩芽）</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">造成6点伤害。<br>获得3点格挡。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="千年山茶（花朵） 千年椿（花）" data-text="获得9点格挡。 对所有敌人造成15点伤害。 获得1层仪式。">
+  <img src="../img/sennen_tsubaki_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>千年山茶（花朵）</h3>
+    <p class="meta"><span class="tag t-attack">攻击</span><span class="tag">耗能 2</span></p>
+    <p class="fx">获得9点格挡。<br>对所有敌人造成15点伤害。<br>获得1层仪式。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="彼岸花（种子） 彼岸花（種）" data-text="无法打出。在你的回合开始时长成嫩芽。">
+  <img src="../img/higanbana_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>彼岸花（种子）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span></p>
+    <p class="fx">无法打出。在你的回合开始时长成嫩芽。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="彼岸花（嫩芽） 彼岸花（芽）" data-text="给予1层虚弱。">
+  <img src="../img/higanbana_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>彼岸花（嫩芽）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予1层虚弱。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="彼岸花（花朵） 彼岸花（花）" data-text="给予所有敌人2层虚弱。 绽放：给予所有敌人2层易伤。">
+  <img src="../img/higanbana_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>彼岸花（花朵）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">给予所有敌人2层虚弱。<br>绽放：给予所有敌人2层易伤。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="茶梅（种子） 山茶花（種）" data-text="无法打出。在你的回合开始时长成嫩芽。">
+  <img src="../img/sazanka_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>茶梅（种子）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span></p>
+    <p class="fx">无法打出。在你的回合开始时长成嫩芽。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="茶梅（嫩芽） 山茶花（芽）" data-text="绽放：花瓣+1。 花苞：花苞剩余回合减少1。">
+  <img src="../img/sazanka_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>茶梅（嫩芽）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">绽放：花瓣+1。<br>花苞：花苞剩余回合减少1。</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="茶梅（花朵） 山茶花（花）" data-text="绽放：花瓣+3。 否则：立即以3片花瓣绽放。">
+  <img src="../img/sazanka_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>茶梅（花朵）</h3>
+    <p class="meta"><span class="tag t-skill">技能</span><span class="tag">耗能 1</span></p>
+    <p class="fx">绽放：花瓣+3。<br>否则：立即以3片花瓣绽放。</p>
+  </div>
+</article></div></section><section class="sec" data-sec="status"><h2>状态（1张）</h2><div class="list">
+<article class="card" data-rarity="status" data-type="status" data-name="枯花 朽ち花" data-text="没有腐叶土时不能打出。 打出时，选择苗床中的1株幼苗使其成长。 消耗。">
+  <img src="../img/kuchi_bana.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>枯花</h3>
+    <p class="meta"><span class="tag t-status">状态</span><span class="tag">耗能 0</span></p>
+    <p class="fx">没有腐叶土时不能打出。<br>打出时，选择苗床中的1株幼苗使其成长。<br>消耗。</p>
+  </div>
+</article></div></section>
+<p class="foot"></p>
+</div>
+<script>
+(function(){
+  var st={r:"all",t:"all",q:""};
+  var cards=[].slice.call(document.querySelectorAll(".card"));
+  var secs=[].slice.call(document.querySelectorAll(".sec"));
+  function apply(){
+    var n=0,q=st.q.trim().toLowerCase();
+    cards.forEach(function(c){
+      var ok=(st.r==="all"||c.dataset.rarity===st.r)&&(st.t==="all"||c.dataset.type===st.t)&&(!q||c.dataset.name.toLowerCase().indexOf(q)>=0||c.dataset.text.toLowerCase().indexOf(q)>=0);
+      c.hidden=!ok; if(ok)n++;
+    });
+    secs.forEach(function(s){s.hidden=!s.querySelector(".card:not([hidden])");});
+    document.getElementById("shown").textContent=n+"张";
+  }
+  function bind(id,key){
+    var g=document.getElementById(id);
+    g.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b)return;
+      st[key]=b.dataset.v;
+      [].forEach.call(g.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+      apply();
+    });
+  }
+  bind("fr","r"); bind("ft","t");
+  document.getElementById("q").addEventListener("input",function(e){st.q=e.target.value;apply();});
+  apply();
+})();
+</script>
+</body>
+</html>

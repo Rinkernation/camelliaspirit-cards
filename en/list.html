@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camellia Spirit Card List (Details)</title>
+<meta name="description" content="Art and effects of every card in Camellia Spirit, a Slay the Spire 2 mod.">
+<link rel="alternate" hreflang="ja" href="../list.html">
+<link rel="alternate" hreflang="en" href="../en/list.html">
+<link rel="alternate" hreflang="zh-Hans" href="../zh/list.html">
+<style>
+/* 飾らないカード一覧。端末の標準フォント、黒地固定（白はユーザーが見づらいと判断）、絵と文字だけ */
+:root{
+  --bg:#161616; --text:#e6e6e6; --sub:#9a9a9a; --line:#2e2e2e; --chip:#232323; --up:#8cc49a; --attack:#d99289; --skill:#93afd4; --power:#b8a0d4;
+  color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+html{font-size:125%}
+@media (max-width:480px){html{font-size:106.25%}}
+body{margin:0;color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.6}
+html:lang(zh-Hans) body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+h1{margin:0;font-size:1.5rem}
+.lead{margin:4px 0 0;font-size:.85rem;color:var(--sub)}
+.navs{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pages{display:flex;gap:4px;font-size:.85rem}
+.pages a{color:var(--sub);text-decoration:none;padding:2px 10px;border:1px solid var(--line);border-radius:4px}
+.pages a[aria-current="page"]{color:var(--bg);background:var(--text);border-color:var(--text)}
+.langs{display:flex;gap:10px;font-size:.8rem}
+.langs a{color:var(--sub)}
+.langs a[aria-current="true"]{color:var(--text);text-decoration:none;font-weight:600}
+.up{color:var(--up)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin-top:16px;padding-block:10px;border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs button{font:inherit;font-size:.85rem;background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:2px 10px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+#q{font:inherit;font-size:.85rem;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:3px 8px;min-width:0;flex:1 1 160px;max-width:240px}
+.shown{font-size:.8rem;color:var(--sub);margin-left:auto}
+.sec{margin-top:28px}
+.sec h2{margin:0 0 4px;font-size:1.1rem}
+.noart{display:grid;place-items:center;background:var(--chip);color:var(--sub);font-size:.75rem;aspect-ratio:250/190}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tag{font-size:.8rem;font-weight:600;line-height:1.5;padding:0 8px;border-radius:4px;background:var(--chip);border:1px solid var(--line);color:var(--text)}
+.tag.t-attack{color:var(--attack);border-color:currentColor}.tag.t-skill{color:var(--skill);border-color:currentColor}.tag.t-power{color:var(--power);border-color:currentColor}
+.note{font-size:.78rem;color:var(--sub)}
+.foot{margin-top:40px;font-size:.75rem;color:var(--sub)}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+.card{display:grid;grid-template-columns:200px 1fr;gap:18px;padding-block:16px;border-bottom:1px solid var(--line)}
+.card img,.card .noart{width:200px;height:auto;aspect-ratio:250/190;object-fit:cover;object-position:50% 30%;border-radius:3px;display:block}
+.info{min-width:0}
+.card h3{margin:0;font-size:1rem}
+.yomi{margin-left:10px;font-size:.78rem;font-weight:400;color:var(--sub)}
+.card .meta{margin:4px 0 2px}
+.fx{margin:4px 0 0;font-size:.92rem}
+@media (max-width:480px){.card{grid-template-columns:110px 1fr;gap:12px}.card img,.card .noart{width:110px}.fx{font-size:.86rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div><h1>Camellia Spirit Card List</h1><p class="lead">Slay the Spire 2 mod v0.9.4 · 104 cards · updated 2026-12-10 · <span class="up">(green)</span> = upgraded</p></div>
+  <div class="navs">
+  <nav class="langs" aria-label="Language"><a href="../list.html" hreflang="ja" lang="ja">日本語</a><a href="../en/list.html" hreflang="en" lang="en" aria-current="true">English</a><a href="../zh/list.html" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
+  <nav class="pages" aria-label="Pages"><a href="./">Gallery</a><a href="list.html" aria-current="page">Details</a></nav>
+  </div>
+</div>
+<nav class="bar" aria-label="Filter">
+  <div class="tabs" id="fr"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="basic" aria-pressed="false">Basic</button><button type="button" data-v="common" aria-pressed="false">Common</button><button type="button" data-v="uncommon" aria-pressed="false">Uncommon</button><button type="button" data-v="rare" aria-pressed="false">Rare</button><button type="button" data-v="ancient" aria-pressed="false">Ancient</button><button type="button" data-v="nursery" aria-pressed="false">Nursery</button><button type="button" data-v="status" aria-pressed="false">Status</button><button type="button" data-v="token" aria-pressed="false">Test</button></div>
+  <div class="tabs" id="ft"><button type="button" data-v="all" aria-pressed="true">All types</button><button type="button" data-v="attack" aria-pressed="false">Attack</button><button type="button" data-v="skill" aria-pressed="false">Skill</button><button type="button" data-v="power" aria-pressed="false">Power</button></div>
+  <input id="q" type="search" placeholder="Search name or effect (e.g. petal)" aria-label="Search name or effect">
+  <span class="shown" id="shown"></span>
+</nav>
+<section class="sec" data-sec="basic"><h2>Basic (4)</h2><div class="list">
+<article class="card" data-rarity="basic" data-type="attack" data-name="Strike ストライク" data-text="Deal 6 9 damage.">
+  <img src="../img/strike_camellia_spirit.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Strike</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span><span class="note">4 in starting deck</span></p>
+    <p class="fx">Deal 6 <span class="up">(9)</span> damage.</p>
+  </div>
+</article>
+<article class="card" data-rarity="basic" data-type="skill" data-name="Defend 防御" data-text="Gain 5 8 Block.">
+  <img src="../img/defend_camellia_spirit.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Defend</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span><span class="note">4 in starting deck</span></p>
+    <p class="fx">Gain 5 <span class="up">(8)</span> Block.</p>
+  </div>
+</article>
+<article class="card" data-rarity="basic" data-type="skill" data-name="Sowing 種まき" data-text="Gain 2 4 Block. Nursery: Camellia">
+  <img src="../img/tanemaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Sowing</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span><span class="note">1 in starting deck</span></p>
+    <p class="fx">Gain 2 <span class="up">(4)</span> Block.<br>Nursery: Camellia</p>
+  </div>
+</article>
+<article class="card" data-rarity="basic" data-type="attack" data-name="Branch Smack 枝叩き" data-text="Can only be played while in Bloom. Deal 8 11 damage. Gain 1 petal.">
+  <img src="../img/edauchi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Branch Smack</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span><span class="note">1 in starting deck</span></p>
+    <p class="fx">Can only be played while in Bloom.<br>Deal 8 <span class="up">(11)</span> damage.<br>Gain 1 petal.</p>
+  </div>
+</article></div></section><section class="sec" data-sec="common"><h2>Common (20)</h2><div class="list">
+<article class="card" data-rarity="common" data-type="attack" data-name="Garden Shears 花鋏" data-text="Deal 8 11 damage. Bloom: Lose 1 petal and draw 1 card.">
+  <img src="../img/hanabasami.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Garden Shears</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 8 <span class="up">(11)</span> damage.<br>Bloom: Lose 1 petal and draw 1 card.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Blossom Strike ブロッサムストライク" data-text="Deal 6 9 damage. Bloom: Deals 1 more for each petal. (Strike)">
+  <img src="../img/blossom_strike.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Blossom Strike</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 6 <span class="up">(9)</span> damage.<br>Bloom: Deals 1 more for each petal.<br>(Strike)</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Vine Lash 蔓打ち" data-text="Deal 4 5 damage to a random enemy 3 times. Each hit plants 3 Mistletoe.">
+  <img src="../img/tsuru_uchi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Vine Lash</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Deal 4 <span class="up">(5)</span> damage to a random enemy 3 times.<br>Each hit plants 3 Mistletoe.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Petal Storm 花吹雪" data-text="Deal 6 8 damage to ALL enemies. Bloom: Deal double damage, then lose 1 petal.">
+  <img src="../img/hanafubuki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Petal Storm</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 6 <span class="up">(8)</span> damage to ALL enemies.<br>Bloom: Deal double damage, then lose 1 petal.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Pruning 剪定" data-text="Deal 9 10 damage. Apply 1 2 Weak.">
+  <img src="../img/sentei.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Pruning</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 9 <span class="up">(10)</span> damage.<br>Apply 1 <span class="up">(2)</span> Weak.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="Leaf Cover 葉隠れ" data-text="Gain 6 9 Block. Bloom: Gain 3 more Block. Nursery: Sasanqua">
+  <img src="../img/hagakure.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Leaf Cover</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 6 <span class="up">(9)</span> Block.<br>Bloom: Gain 3 more Block.<br>Nursery: Sasanqua</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="Watering 水やり" data-text="Bloom: Gain 1 petal. Upgraded: Bud: Reduce Bud by 1. Nursery: Kerria">
+  <img src="../img/mizuyari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Watering</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Bloom: Gain 1 petal.<br><span class="up">(Upgraded: Bud: Reduce Bud by 1.)</span><br>Nursery: Kerria</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="Take Root 根を張る" data-text="Gain 8 11 Block. Choose a seedling in your Nursery and grow it by 2 stages.">
+  <img src="../img/ne_wo_haru.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Take Root</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 8 <span class="up">(11)</span> Block.<br>Choose a seedling in your Nursery and grow it by 2 stages.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Seed Shot 種飛ばし" data-text="Deal 2 4 damage. Nursery: Wild Rose">
+  <img src="../img/tane_tobashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Seed Shot</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Deal 2 <span class="up">(4)</span> damage.<br>Nursery: Wild Rose</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="Bulb Planting 球根植え" data-text="Apply 2 3 Weak. Nursery: Red Spider Lily">
+  <img src="../img/kyukon_ue.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Bulb Planting</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Apply 2 <span class="up">(3)</span> Weak.<br>Nursery: Red Spider Lily</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Ivy Tangle 蔦絡み" data-text="Deal 4 6 damage. Plant 5 6 Mistletoe.">
+  <img src="../img/tsutagarami.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Ivy Tangle</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 4 <span class="up">(6)</span> damage.<br>Plant 5 <span class="up">(6)</span> Mistletoe.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Petal Flick 花弾き" data-text="Deal 8 11 damage. Bloom: Lose 1 petal and deal 9 more damage.">
+  <img src="../img/hanahajiki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Petal Flick</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 8 <span class="up">(11)</span> damage.<br>Bloom: Lose 1 petal and deal 9 more damage.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Flower Picking 花摘み" data-text="Deal 8 11 damage. If a flower is blooming in your Nursery, draw 1 card.">
+  <img src="../img/hanatsumi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Flower Picking</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 8 <span class="up">(11)</span> damage.<br>If a flower is blooming in your Nursery, draw 1 card.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Weeding 草むしり" data-text="Deal 13 17 damage to ALL enemies. Bud: Reduce Bud by 1.">
+  <img src="../img/kusamushiri.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Weeding</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Deal 13 <span class="up">(17)</span> damage to ALL enemies.<br>Bud: Reduce Bud by 1.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="attack" data-name="Blossom Glow 花明かり" data-text="Deal 5 6 damage. Bloom: Once more.">
+  <img src="../img/hanaakari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Blossom Glow</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 5 <span class="up">(6)</span> damage.<br>Bloom: Once more.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="Fertilizer 肥やし" data-text="Gain 8 10 Block. Every enemy with Mistletoe gets 3 4 more Mistletoe.">
+  <img src="../img/koyashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Fertilizer</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 8 <span class="up">(10)</span> Block.<br>Every enemy with Mistletoe gets 3 <span class="up">(4)</span> more Mistletoe.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="Vine Bind 蔓縛り" data-text="Plant 8 11 Mistletoe.">
+  <img src="../img/tsurushibari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Vine Bind</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Plant 8 <span class="up">(11)</span> Mistletoe.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="Leaf Sweeping 落ち葉掃き" data-text="Gain 7 9 Block. Bud: Reduce Bud by 1. Exhaust 1 2 Status card(s) in your hand.">
+  <img src="../img/ochibahaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Leaf Sweeping</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 7 <span class="up">(9)</span> Block.<br>Bud: Reduce Bud by 1.<br>Exhaust 1 <span class="up">(2)</span> Status card(s) in your hand.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="Morning Dew 朝露" data-text="Gain 3 5 Block. Bloom: Gain 1 petal.">
+  <img src="../img/asatsuyu.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Morning Dew</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Gain 3 <span class="up">(5)</span> Block.<br>Bloom: Gain 1 petal.</p>
+  </div>
+</article>
+<article class="card" data-rarity="common" data-type="skill" data-name="Return to Soil 土に還す" data-text="Gain 7 10 Block. Choose up to 2 Status cards in your discard pile. Transform them into Withered Flower.">
+  <img src="../img/tsuchi_ni_kaesu.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Return to Soil</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 7 <span class="up">(10)</span> Block.<br>Choose up to 2 Status cards in your discard pile. Transform them into Withered Flower.</p>
+  </div>
+</article></div></section><section class="sec" data-sec="uncommon"><h2>Uncommon (37)</h2><div class="list">
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Riotous Bloom 咲き乱れ" data-text="Can only be played while in Bloom. Deal 4 5 damage 3 times.">
+  <img src="../img/sakimidare.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Riotous Bloom</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Can only be played while in Bloom.<br>Deal 4 <span class="up">(5)</span> damage 3 times.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Root Spikes 根突き" data-text="Deal 9 12 damage to ALL enemies. Plant 5 7 Mistletoe on ALL enemies.">
+  <img src="../img/netsuki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Root Spikes</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Deal 9 <span class="up">(12)</span> damage to ALL enemies.<br>Plant 5 <span class="up">(7)</span> Mistletoe on ALL enemies.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Strangling Vine 締め蔓" data-text="Deal 5 7 damage. The enemy loses 3 4 Strength this turn. Nursery: Wild Rose">
+  <img src="../img/shime_tsuru.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Strangling Vine</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 5 <span class="up">(7)</span> damage.<br>The enemy loses 3 <span class="up">(4)</span> Strength this turn.<br>Nursery: Wild Rose</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Sprouting 芽吹き" data-text="Can only be played while a Bud. Reduce Bud by 1. Draw 2 3 cards. Nursery: Sasanqua">
+  <img src="../img/mebuki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Sprouting</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Can only be played while a Bud.<br>Reduce Bud by 1.<br>Draw 2 <span class="up">(3)</span> cards.<br>Nursery: Sasanqua</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Untimely Bloom 狂い咲き" data-text="Bloom: Gain 2 3 petals. Otherwise: Bloom now with 3 4 petals.">
+  <img src="../img/kuruizaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Untimely Bloom</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Bloom: Gain 2 <span class="up">(3)</span> petals.<br>Otherwise: Bloom now with 3 <span class="up">(4)</span> petals.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Awaiting Harvest 実り待ち" data-text="Draw 1 2 card(s). If a flower is blooming in your Nursery, gain 1 Energy.">
+  <img src="../img/minori_machi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Awaiting Harvest</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Draw 1 <span class="up">(2)</span> card(s).<br>If a flower is blooming in your Nursery, gain 1 Energy.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Root Division 株分け" data-text="Upgraded: Draw 1 card. Discard 1 card. Nursery: Kerria">
+  <img src="../img/kabuwake.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Root Division</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx"><span class="up">(Upgraded: Draw 1 card.)</span><br>Discard 1 card.<br>Nursery: Kerria</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Thinning 間引き" data-text="Choose a seedling in your Nursery and Exhaust it. Seed: Gain 2 Block. Sprout: Draw 1 card. Flower: Gain 1 Energy and draw 1 card. Upgraded: Retain">
+  <img src="../img/mabiki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Thinning</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Choose a seedling in your Nursery and Exhaust it.<br>Seed: Gain 2 Block.<br>Sprout: Draw 1 card.<br>Flower: Gain 1 Energy and draw 1 card.<br><span class="up">(Upgraded: Retain)</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Grafting 接ぎ木" data-text="Bloom: Gain 1 petal. Upgraded: Bud: Reduce Bud by 1. Nursery: Sasanqua">
+  <img src="../img/tsugiki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Grafting</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Bloom: Gain 1 petal.<br><span class="up">(Upgraded: Bud: Reduce Bud by 1.)</span><br>Nursery: Sasanqua</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Thorns 棘" data-text="Gain 6 7 Block. Until your next turn, deal 3 4 damage to enemies that attack you. Nursery: Wild Rose">
+  <img src="../img/toge.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Thorns</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 6 <span class="up">(7)</span> Block.<br>Until your next turn, deal 3 <span class="up">(4)</span> damage to enemies that attack you.<br>Nursery: Wild Rose</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Winter Camellia 寒椿" data-text="While a Bud, your attacks deal 1 2 additional damage.">
+  <img src="../img/kantsubaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Winter Camellia</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">While a Bud, your attacks deal 1 <span class="up">(2)</span> additional damage.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Groundwork 根回し" data-text="Whenever Fallen Camellia happens, draw 1 2 additional card(s) next turn.">
+  <img src="../img/nemawashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Groundwork</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Whenever Fallen Camellia happens, draw 1 <span class="up">(2)</span> additional card(s) next turn.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Readying the Fall 散り支度" data-text="Whenever Fallen Camellia happens, deal 9 12 damage to ALL enemies.">
+  <img src="../img/chiri_jitaku.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Readying the Fall</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Whenever Fallen Camellia happens, deal 9 <span class="up">(12)</span> damage to ALL enemies.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Scion Graft 接ぎ穂" data-text="Deal 7 10 damage. Plant 4 Mistletoe. Bloom: Plant 3 more Mistletoe.">
+  <img src="../img/tsugiho.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Scion Graft</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 7 <span class="up">(10)</span> damage.<br>Plant 4 Mistletoe.<br>Bloom: Plant 3 more Mistletoe.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Draw Up Sap 吸い上げ" data-text="Deal damage equal to its Mistletoe +4 to an enemy with Mistletoe. The Mistletoe stays. If this deals damage, draw 1 card.">
+  <img src="../img/suiage.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Draw Up Sap</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Deal damage equal to its Mistletoe <span class="up">(+4)</span> to an enemy with Mistletoe.<br>The Mistletoe stays.<br>If this deals damage, draw 1 card.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Blossom Storm 花嵐" data-text="Deal 13 damage. Deals 7 9 more for each Fallen Camellia this combat.">
+  <img src="../img/hanaarashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Blossom Storm</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Deal 13 damage.<br>Deals 7 <span class="up">(9)</span> more for each Fallen Camellia this combat.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Unfurling 綻び" data-text="Can only be played while a Bud. Deal 14 17 damage. Reduce Bud by 1.">
+  <img src="../img/hokorobi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Unfurling</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Can only be played while a Bud.<br>Deal 14 <span class="up">(17)</span> damage.<br>Reduce Bud by 1.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Hoeing 鍬入れ" data-text="Deal 5 damage. Deals 3 4 more for each seedling in your Nursery.">
+  <img src="../img/kuwaire.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Hoeing</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Deal 5 damage.<br>Deals 3 <span class="up">(4)</span> more for each seedling in your Nursery.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Fruit Toss 実投げ" data-text="Choose a seedling in your Nursery, Exhaust it, and deal damage. Seed 1 / Sprout 5 / Flower 9 each +3">
+  <img src="../img/minage.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Fruit Toss</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Choose a seedling in your Nursery, Exhaust it, and deal damage.<br>Seed 1 / Sprout 5 / Flower 9 <span class="up">(each +3)</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Overgrowth 蔓延り" data-text="Whenever Mistletoe blooms, plant 4 6 Mistletoe on another random enemy.">
+  <img src="../img/habikori.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Overgrowth</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Whenever Mistletoe blooms, plant 4 <span class="up">(6)</span> Mistletoe on another random enemy.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Mistletoe Roots 宿り根" data-text="Mistletoe grows by 2 3 more each turn.">
+  <img src="../img/kiseikon.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Mistletoe Roots</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Mistletoe grows by 2 <span class="up">(3)</span> more each turn.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Petal Raft 花筏" data-text="Whenever Fallen Camellia happens, your next Bloom gains 2 3 more petals.">
+  <img src="../img/hanaikada.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Petal Raft</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Whenever Fallen Camellia happens, your next Bloom gains 2 <span class="up">(3)</span> more petals.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Leaf Mold 腐葉土" data-text="Withered Flower can be played for 0. When played, choose a seedling in your Nursery and grow it by 1 stage. (Stacking adds more stages.)">
+  <img src="../img/fuyoudo.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Leaf Mold</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1<span class="up"> (0)</span></span></p>
+    <p class="fx">Withered Flower can be played for 0.<br>When played, choose a seedling in your Nursery and grow it by 1 stage.<br>(Stacking adds more stages.)</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Flower Letter 花便り" data-text="Whenever a Nursery seedling becomes a flower, draw 1 card.">
+  <img src="../img/hanadayori.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Flower Letter</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1<span class="up"> (0)</span></span></p>
+    <p class="fx">Whenever a Nursery seedling becomes a flower, draw 1 card.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Scent Pouch 香り袋" data-text="Whenever you apply Weak or Vulnerable to an enemy, gain 4 Block. Upgraded: Innate">
+  <img src="../img/nioibukuro.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Scent Pouch</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Whenever you apply Weak or Vulnerable to an enemy, gain 4 Block.<br><span class="up">(Upgraded: Innate)</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Volunteer Seedling 実生" data-text="At the start of your turn, plant 1 random seedling in your Nursery (5% chance of Millennial Camellia). Ethereal Upgraded: not Ethereal.">
+  <img src="../img/mishou.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Volunteer Seedling</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">At the start of your turn, plant 1 random seedling in your Nursery (5% chance of Millennial Camellia).<br>Ethereal <span class="up">(Upgraded: not Ethereal)</span>.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Harvest 摘み取り" data-text="Upgraded: Plant 2 Mistletoe on ALL enemies. If it has Mistletoe, make it bloom now. Draw 1 card.">
+  <img src="../img/tsumitori.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Harvest</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx"><span class="up">(Upgraded: Plant 2 Mistletoe on ALL enemies.)</span><br>If it has Mistletoe, make it bloom now.<br>Draw 1 card.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Blessed Rain 慈雨" data-text="This turn, cards in your Nursery cost 0. Upgraded: Retain">
+  <img src="../img/jiu.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Blessed Rain</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">This turn, cards in your Nursery cost 0.<br><span class="up">(Upgraded: Retain)</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Wintering 冬籠り" data-text="Can only be played if an enemy has Mistletoe. ALL enemies' Mistletoe +3 +5. Next enemy turn, Mistletoe does not burst.">
+  <img src="../img/fuyugomori.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Wintering</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Can only be played if an enemy has Mistletoe.<br>ALL enemies' Mistletoe +3 <span class="up">(+5)</span>.<br>Next enemy turn, Mistletoe does not burst.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Cutting 挿し木" data-text="Gain 8 11 Block. Choose a seedling in your Nursery and plant another of the same seed.">
+  <img src="../img/sashiki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Cutting</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 8 <span class="up">(11)</span> Block.<br>Choose a seedling in your Nursery and plant another of the same seed.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Scattered Petals 散華" data-text="Can only be played while in Bloom. Trigger Fallen Camellia and draw 3 4 cards.">
+  <img src="../img/sange.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Scattered Petals</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Can only be played while in Bloom.<br>Trigger Fallen Camellia and draw 3 <span class="up">(4)</span> cards.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Hilling 土寄せ" data-text="Gain 6 9 Block. Grow every seedling in your Nursery by 1 stage.">
+  <img src="../img/tsuchiyose.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Hilling</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 6 <span class="up">(9)</span> Block.<br>Grow every seedling in your Nursery by 1 stage.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Early Bloom 早咲き" data-text="Reduce Bud by 1 (if not in Bud, the next time you become a Bud). Your next Bloom has exactly 2 petals (other effects cannot add more). Upgraded: Innate">
+  <img src="../img/hayazaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Early Bloom</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Reduce Bud by 1 (if not in Bud, the next time you become a Bud).<br>Your next Bloom has exactly 2 petals (other effects cannot add more).<br><span class="up">(Upgraded: Innate)</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Tree Shade 木陰" data-text="Gain 11 13 Block. Costs 1 less if any enemy has Mistletoe.">
+  <img src="../img/kokage.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Tree Shade</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Gain 11 <span class="up">(13)</span> Block.<br>Costs 1 less if any enemy has Mistletoe.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="attack" data-name="Circling Petals 巡り花" data-text="Deal 4 6 damage. Whenever Fallen Camellia happens, return this from your discard pile to your hand.">
+  <img src="../img/megurika.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Circling Petals</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Deal 4 <span class="up">(6)</span> damage.<br>Whenever Fallen Camellia happens, return this from your discard pile to your hand.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="power" data-name="Crimson Camellia 紅椿" data-text="While in Bloom, whenever you play an Attack, gain 2 3 Block.">
+  <img src="../img/benitsubaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Crimson Camellia</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">While in Bloom, whenever you play an Attack, gain 2 <span class="up">(3)</span> Block.</p>
+  </div>
+</article>
+<article class="card" data-rarity="uncommon" data-type="skill" data-name="Camellia Scent 椿の香" data-text="Apply 2 3 Weak to ALL enemies. Bloom: Also apply 2 3 Vulnerable.">
+  <img src="../img/tsubaki_no_ka.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Camellia Scent</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Apply 2 <span class="up">(3)</span> Weak to ALL enemies.<br>Bloom: Also apply 2 <span class="up">(3)</span> Vulnerable.</p>
+  </div>
+</article></div></section><section class="sec" data-sec="rare"><h2>Rare (22)</h2><div class="list">
+<article class="card" data-rarity="rare" data-type="attack" data-name="Uproot 根こそぎ" data-text="Deal 12 16 damage. Plant 20 28 Mistletoe. If it has Mistletoe, make it bloom now. If this kills the enemy, gain 3 petals.">
+  <img src="../img/kubi_otoshi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Uproot</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Deal 12 <span class="up">(16)</span> damage.<br>Plant 20 <span class="up">(28)</span> Mistletoe.<br>If it has Mistletoe, make it bloom now.<br>If this kills the enemy, gain 3 petals.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="Thousand Vines 千本蔓" data-text="Deal 2 3 damage (X×3) times. Each hit plants 2 Mistletoe on the target.">
+  <img src="../img/senbon_tsuru.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Thousand Vines</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost X</span></p>
+    <p class="fx">Deal 2 <span class="up">(3)</span> damage (X×3) times.<br>Each hit plants 2 Mistletoe on the target.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="Fallen Camellia 落椿" data-text="Can only be played while in Bloom. Trigger Fallen Camellia and deal 9 11 damage to ALL enemies once for each remaining petal (the hits come after Fallen Camellia removes the Strength from Bloom and Full Bloom; the number on the card already accounts for this).">
+  <img src="../img/ochitsubaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Fallen Camellia</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Can only be played while in Bloom.<br>Trigger Fallen Camellia and deal 9 <span class="up">(11)</span> damage to ALL enemies once for each remaining petal (the hits come after Fallen Camellia removes the Strength from Bloom and Full Bloom; the number on the card already accounts for this).</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="Scatter Petals 花散らし" data-text="Can only be played while in Bloom. Lose 1 petal. Gain 1 Energy. Draw 1 2 card(s).">
+  <img src="../img/hana_chirashi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Scatter Petals</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Can only be played while in Bloom.<br>Lose 1 petal.<br>Gain 1 Energy. Draw 1 <span class="up">(2)</span> card(s).</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="Second Bloom 返り咲き" data-text="After the next Fallen Camellia, Bloom again with 5 petals instead of becoming a Bud. Exhaust.">
+  <img src="../img/kaerizaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Second Bloom</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1<span class="up"> (0)</span></span></p>
+    <p class="fx">After the next Fallen Camellia, Bloom again with 5 petals instead of becoming a Bud.<br>Exhaust.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="Millennial Seed 千年の種" data-text="Nursery: Millennial Camellia Bloom: Costs 1 less. Exhaust. Upgraded: Innate">
+  <img src="../img/sennen_no_tane.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Millennial Seed</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 3</span></p>
+    <p class="fx">Nursery: Millennial Camellia<br>Bloom: Costs 1 less.<br>Exhaust.<br><span class="up">(Upgraded: Innate)</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="Spring Chill 花冷え" data-text="Can only be played while in Bloom. Gain 14 18 Block, then trigger Fallen Camellia.">
+  <img src="../img/hanabie.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Spring Chill</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Can only be played while in Bloom.<br>Gain 14 <span class="up">(18)</span> Block, then trigger Fallen Camellia.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="Evergreen Bloom 常咲き" data-text="Petals no longer fall when you take attack damage. Upgraded: They also no longer fall at the end of your turn.">
+  <img src="../img/yaezaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Evergreen Bloom</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 3</span></p>
+    <p class="fx">Petals no longer fall when you take attack damage.<br><span class="up">(Upgraded: They also no longer fall at the end of your turn.)</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="Last Moments 散り際" data-text="Whenever Fallen Camellia happens, next turn gain 1 Energy and draw 2 3 additional cards.">
+  <img src="../img/chirigiwa.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Last Moments</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Whenever Fallen Camellia happens, next turn gain 1 Energy and draw 2 <span class="up">(3)</span> additional cards.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="Regrowth 蘖" data-text="After Mistletoe blooms, a third Upgraded: half of its amount remains. (Stacking keeps more: 2 → half, 3 → 3/5, 4 → 2/3)">
+  <img src="../img/hikobae.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Regrowth</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">After Mistletoe blooms, a third <span class="up">(Upgraded: half)</span> of its amount remains.<br>(Stacking keeps more: 2 → half, 3 → 3/5, 4 → 2/3)</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="Camellia Hedge 椿垣" data-text="At the end of your turn, gain 3 4 Block per petal.">
+  <img src="../img/tsubakigaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Camellia Hedge</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 2</span></p>
+    <p class="fx">At the end of your turn, gain 3 <span class="up">(4)</span> Block per petal.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="Rampant Growth 繁茂" data-text="Double the Mistletoe on every enemy that has it. Exhaust. Upgraded: Retain">
+  <img src="../img/hanmo.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Rampant Growth</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Double the Mistletoe on every enemy that has it.<br>Exhaust. <span class="up">(Upgraded: Retain)</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="Full Flowering 花盛り" data-text="Whenever you play a flower from your Nursery, gain 1 Energy (twice if Second Flowering triggers it twice). Ethereal Upgraded: not Ethereal.">
+  <img src="../img/hanazakari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Full Flowering</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 3</span></p>
+    <p class="fx">Whenever you play a flower from your Nursery, gain 1 Energy (twice if Second Flowering triggers it twice).<br>Ethereal <span class="up">(Upgraded: not Ethereal)</span>.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="Growth Rings 年輪" data-text="Whenever Fallen Camellia happens, gain 1 2 Strength.">
+  <img src="../img/nenrin.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Growth Rings</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Whenever Fallen Camellia happens, gain 1 <span class="up">(2)</span> Strength.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="Hundred Blossoms 百花繚乱" data-text="Can only be played while in Bloom. Deal 9 13 damage once for each remaining petal.">
+  <img src="../img/hyakkaryouran.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Hundred Blossoms</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Can only be played while in Bloom.<br>Deal 9 <span class="up">(13)</span> damage once for each remaining petal.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="Sunny Spot 陽だまり" data-text="At the start of your turn, if you have 3 2 or more petals, gain 1 Energy. (Stacking gives 1 more Energy each.)">
+  <img src="../img/hidamari.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Sunny Spot</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 2</span></p>
+    <p class="fx">At the start of your turn, if you have 3 <span class="up">(2)</span> or more petals, gain 1 Energy.<br>(Stacking gives 1 more Energy each.)</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="Blossom Banquet 花宴" data-text="Play all flowers in your Nursery for free. Then deal 3 4 damage once. Hits 1 more time for each Nursery card Exhausted this combat.">
+  <img src="../img/hanautage.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Blossom Banquet</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Play all flowers in your Nursery for free.<br>Then deal 3 <span class="up">(4)</span> damage once.<br>Hits 1 more time for each Nursery card Exhausted this combat.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="attack" data-name="First Blossom 初花" data-text="Gain 6 8 Block and deal 14 16 damage. If you are a Bud, Bloom immediately.">
+  <img src="../img/hatsuhana.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>First Blossom</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Gain 6 <span class="up">(8)</span> Block and deal 14 <span class="up">(16)</span> damage.<br>If you are a Bud, Bloom immediately.</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="Second Flowering 二度咲き" data-text="This turn, cards from your Nursery are played twice. (Stacking adds 1 more play each.)">
+  <img src="../img/nidozaki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Second Flowering</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1<span class="up"> (0)</span></span></p>
+    <p class="fx">This turn, cards from your Nursery are played twice.<br>(Stacking adds 1 more play each.)</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="Ripe Season 熟れ時" data-text="Plant 9 12 Mistletoe on ALL enemies. During the next enemy turn, Mistletoe that blooms deals double damage (1.2× its amount → 2.4×). (Stacking: 3× with 2, 4× with 3)">
+  <img src="../img/uredoki.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Ripe Season</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Plant 9 <span class="up">(12)</span> Mistletoe on ALL enemies.<br>During the next enemy turn, Mistletoe that blooms deals double damage (1.2× its amount → 2.4×).<br>(Stacking: 3× with 2, 4× with 3)</p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="power" data-name="Full Bloom 満開" data-text="While in Bloom, gain 3 Strength (lost on Fallen Camellia). Upgraded: Innate">
+  <img src="../img/mankai.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Full Bloom</h3>
+    <p class="meta"><span class="tag t-power">Power</span><span class="tag">Cost 2</span></p>
+    <p class="fx">While in Bloom, gain 3 Strength (lost on Fallen Camellia).<br><span class="up">(Upgraded: Innate)</span></p>
+  </div>
+</article>
+<article class="card" data-rarity="rare" data-type="skill" data-name="Bramble Garden 茨の園" data-text="Choose up to 2 cards in your hand. Transform them into Wild Rose (Flower). Upgraded: Retain">
+  <img src="../img/ibara_no_sono.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Bramble Garden</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Choose up to 2 cards in your hand. Transform them into Wild Rose (Flower).<br><span class="up">(Upgraded: Retain)</span></p>
+  </div>
+</article></div></section><section class="sec" data-sec="ancient"><h2>Ancient (2)</h2><div class="list">
+<article class="card" data-rarity="ancient" data-type="skill" data-name="Bountiful Harvest 豊作" data-text="Gain 5 8 Block. Nursery: Camellia, Red Spider Lily Grow every seedling in your Nursery by 2 stages. (What Sowing turns into through an Ancient's relic.)">
+  <img src="../img/hosaku.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Bountiful Harvest</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Gain 5 <span class="up">(8)</span> Block.<br>Nursery: Camellia, Red Spider Lily<br>Grow every seedling in your Nursery by 2 stages.<br>(What Sowing turns into through an Ancient's relic.)</p>
+  </div>
+</article>
+<article class="card" data-rarity="ancient" data-type="skill" data-name="Great Mistletoe 大宿木" data-text="Plant 31 38 Mistletoe. Innate. Retain. (A card obtained from an Ancient's relic.)">
+  <img src="../img/oo_yadorigi.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Great Mistletoe</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Plant 31 <span class="up">(38)</span> Mistletoe.<br>Innate. Retain.<br>(A card obtained from an Ancient's relic.)</p>
+  </div>
+</article></div></section><section class="sec" data-sec="nursery"><h2>Nursery cards (18)</h2><div class="list">
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Camellia (Seed) 椿（種）" data-text="Unplayable. Grows into a sprout at the start of your turn.">
+  <img src="../img/tsubaki_nae_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Camellia (Seed)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span></p>
+    <p class="fx">Unplayable. Grows into a sprout at the start of your turn.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Camellia (Sprout) 椿（芽）" data-text="Gain 2 Block.">
+  <img src="../img/tsubaki_nae_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Camellia (Sprout)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 2 Block.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Camellia (Flower) 椿（花）" data-text="Gain 7 Block. Bloom: Gain 1 petal. Bud: Reduce Bud by 1.">
+  <img src="../img/tsubaki_nae_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Camellia (Flower)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Gain 7 Block.<br>Bloom: Gain 1 petal.<br>Bud: Reduce Bud by 1.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="Wild Rose (Seed) 野茨（種）" data-text="Unplayable. Grows into a sprout at the start of your turn.">
+  <img src="../img/toge_nae_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Wild Rose (Seed)</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span></p>
+    <p class="fx">Unplayable. Grows into a sprout at the start of your turn.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="Wild Rose (Sprout) 野茨（芽）" data-text="Deal 1 damage.">
+  <img src="../img/toge_nae_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Wild Rose (Sprout)</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Deal 1 damage.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="Wild Rose (Flower) 野茨（花）" data-text="Deal 2 damage. Plant 1 Mistletoe. Bloom: Plant 2 more Mistletoe.">
+  <img src="../img/toge_nae_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Wild Rose (Flower)</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Deal 2 damage.<br>Plant 1 Mistletoe.<br>Bloom: Plant 2 more Mistletoe.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Kerria (Seed) 山吹（種）" data-text="Unplayable. Grows into a sprout at the start of your turn.">
+  <img src="../img/yamabuki_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Kerria (Seed)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span></p>
+    <p class="fx">Unplayable. Grows into a sprout at the start of your turn.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Kerria (Sprout) 山吹（芽）" data-text="Draw 1 card.">
+  <img src="../img/yamabuki_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Kerria (Sprout)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Draw 1 card.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Kerria (Flower) 山吹（花）" data-text="Draw 2 cards. Bloom: Draw 1 more card, then discard 1 card.">
+  <img src="../img/yamabuki_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Kerria (Flower)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Draw 2 cards.<br>Bloom: Draw 1 more card, then discard 1 card.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="Millennial Camellia (Seed) 千年椿（種）" data-text="Unplayable. Grows into a sprout at the start of your turn.">
+  <img src="../img/sennen_tsubaki_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Millennial Camellia (Seed)</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span></p>
+    <p class="fx">Unplayable. Grows into a sprout at the start of your turn.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="Millennial Camellia (Sprout) 千年椿（芽）" data-text="Deal 6 damage. Gain 3 Block.">
+  <img src="../img/sennen_tsubaki_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Millennial Camellia (Sprout)</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Deal 6 damage.<br>Gain 3 Block.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="attack" data-name="Millennial Camellia (Flower) 千年椿（花）" data-text="Gain 9 Block. Deal 15 damage to ALL enemies. Gain 1 Ritual.">
+  <img src="../img/sennen_tsubaki_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Millennial Camellia (Flower)</h3>
+    <p class="meta"><span class="tag t-attack">Attack</span><span class="tag">Cost 2</span></p>
+    <p class="fx">Gain 9 Block.<br>Deal 15 damage to ALL enemies.<br>Gain 1 Ritual.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Red Spider Lily (Seed) 彼岸花（種）" data-text="Unplayable. Grows into a sprout at the start of your turn.">
+  <img src="../img/higanbana_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Red Spider Lily (Seed)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span></p>
+    <p class="fx">Unplayable. Grows into a sprout at the start of your turn.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Red Spider Lily (Sprout) 彼岸花（芽）" data-text="Apply 1 Weak.">
+  <img src="../img/higanbana_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Red Spider Lily (Sprout)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Apply 1 Weak.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Red Spider Lily (Flower) 彼岸花（花）" data-text="Apply 2 Weak to ALL enemies. Bloom: Apply 2 Vulnerable to ALL enemies.">
+  <img src="../img/higanbana_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Red Spider Lily (Flower)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Apply 2 Weak to ALL enemies.<br>Bloom: Apply 2 Vulnerable to ALL enemies.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Sasanqua (Seed) 山茶花（種）" data-text="Unplayable. Grows into a sprout at the start of your turn.">
+  <img src="../img/sazanka_seed.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Sasanqua (Seed)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span></p>
+    <p class="fx">Unplayable. Grows into a sprout at the start of your turn.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Sasanqua (Sprout) 山茶花（芽）" data-text="Bloom: Gain 1 petal. Bud: Reduce Bud by 1.">
+  <img src="../img/sazanka_sprout.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Sasanqua (Sprout)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Bloom: Gain 1 petal.<br>Bud: Reduce Bud by 1.</p>
+  </div>
+</article>
+<article class="card" data-rarity="nursery" data-type="skill" data-name="Sasanqua (Flower) 山茶花（花）" data-text="Bloom: Gain 3 petals. Otherwise: Bloom now with 3 petals.">
+  <img src="../img/sazanka_flower.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Sasanqua (Flower)</h3>
+    <p class="meta"><span class="tag t-skill">Skill</span><span class="tag">Cost 1</span></p>
+    <p class="fx">Bloom: Gain 3 petals.<br>Otherwise: Bloom now with 3 petals.</p>
+  </div>
+</article></div></section><section class="sec" data-sec="status"><h2>Status (1)</h2><div class="list">
+<article class="card" data-rarity="status" data-type="status" data-name="Withered Flower 朽ち花" data-text="Unplayable without Leaf Mold. When played, choose a seedling in your Nursery and grow it. Exhaust.">
+  <img src="../img/kuchi_bana.png" alt="" loading="lazy" width="250" height="190">
+  <div class="info">
+    <h3>Withered Flower</h3>
+    <p class="meta"><span class="tag t-status">Status</span><span class="tag">Cost 0</span></p>
+    <p class="fx">Unplayable without Leaf Mold.<br>When played, choose a seedling in your Nursery and grow it.<br>Exhaust.</p>
+  </div>
+</article></div></section>
+<p class="foot"></p>
+</div>
+<script>
+(function(){
+  var st={r:"all",t:"all",q:""};
+  var cards=[].slice.call(document.querySelectorAll(".card"));
+  var secs=[].slice.call(document.querySelectorAll(".sec"));
+  function apply(){
+    var n=0,q=st.q.trim().toLowerCase();
+    cards.forEach(function(c){
+      var ok=(st.r==="all"||c.dataset.rarity===st.r)&&(st.t==="all"||c.dataset.type===st.t)&&(!q||c.dataset.name.toLowerCase().indexOf(q)>=0||c.dataset.text.toLowerCase().indexOf(q)>=0);
+      c.hidden=!ok; if(ok)n++;
+    });
+    secs.forEach(function(s){s.hidden=!s.querySelector(".card:not([hidden])");});
+    document.getElementById("shown").textContent=n+" cards";
+  }
+  function bind(id,key){
+    var g=document.getElementById(id);
+    g.addEventListener("click",function(e){
+      var b=e.target.closest("button"); if(!b)return;
+      st[key]=b.dataset.v;
+      [].forEach.call(g.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+      apply();
+    });
+  }
+  bind("fr","r"); bind("ft","t");
+  document.getElementById("q").addEventListener("input",function(e){st.q=e.target.value;apply();});
+  apply();
+})();
+</script>
+</body>
+</html>
